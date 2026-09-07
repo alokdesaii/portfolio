@@ -105,6 +105,8 @@ h2{font-family:var(--pixel);font-size:13px;color:var(--green);margin:0 0 4px}
 .row strong{color:#eaf2ea;font-weight:500}
 .row em{font-style:normal;color:var(--dim)}
 .row p{margin:4px 0 0;color:var(--dim);font-size:13px}
+#about p:not(.sub){max-width:70ch;margin:0 0 16px}
+#about em{color:var(--green);font-style:normal}
 @media(max-width:600px){.row{flex-direction:column;gap:2px}.when{width:auto}}
 
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:12px}
@@ -117,6 +119,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav><div class="wrap">
   <span class="logo">alokdesai</span>
   <div class="links">
+    <a href="#about">about</a>
     <a href="#work">work</a>
     <a href="#stack">stack</a>
     <a href="#experience">experience</a>
@@ -145,6 +148,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </header>
 
 <main class="wrap">
+
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p class="sub">$ cat README.md</p>
+    <p>I spent 15 years as a UI/UX designer. Remittance platforms, compliance portals,
+      data dashboards, design systems — I could take a product from research to a
+      pixel-exact Figma file and a handoff spec, then wait on an engineering queue to
+      see it exist.</p>
+    <p>That gap is gone. Working with Claude, Claude Code and Antigravity, I now build
+      what I design: the React front end, the animation, the responsive behaviour, the
+      deploy. Every site in the section below was designed <em>and</em> shipped by me.</p>
+    <p>What hasn't changed is the part that took 15 years — knowing what to build,
+      why a layout fails, where users get stuck, how a design system stays coherent
+      after the third team touches it. AI made me faster at execution. The judgement
+      is still the job.</p>
+  </section>
 
   <section id="work" class="reveal">
     <h2>Selected work</h2>
