@@ -28,8 +28,10 @@ a{color:inherit;text-decoration:none}
 body::before{content:"";position:fixed;inset:10px;border:1px solid var(--line);pointer-events:none;z-index:60}
 
 nav{position:fixed;top:10px;left:10px;right:10px;z-index:50;display:flex;justify-content:space-between;align-items:center;
-  padding:14px var(--pad);background:linear-gradient(var(--bg) 60%,transparent)}
+  padding:14px var(--pad);background:var(--bg);border-bottom:1px solid var(--line)}
 nav .links{display:flex;gap:22px}
+nav .brand{display:flex;align-items:center;gap:12px}
+nav .brand .live{gap:12px}
 nav a:hover{color:var(--ink)}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 var(--hot);animation:ping 2s infinite}
@@ -37,7 +39,7 @@ nav a:hover{color:var(--ink)}
 @media(max-width:720px){nav .links a:not(:last-child){display:none}}
 
 /* hero — one idea: particles that morph design → build → ship, framed by a quiet corner HUD */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#03050b}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(11,11,10,.85))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -46,25 +48,21 @@ nav a:hover{color:var(--ink)}
 .hud.mono>span{display:block;margin-top:5px}
 .tl{top:84px;left:calc(var(--pad) + 10px)}
 .tr{top:84px;right:calc(var(--pad) + 10px);text-align:right}
-.bl{bottom:calc(var(--pad) + 10px);left:calc(var(--pad) + 10px);max-width:440px}
-.br{bottom:calc(var(--pad) + 10px);right:calc(var(--pad) + 10px)}
-.tagline{font-size:clamp(22px,2.3vw,32px);font-weight:300;line-height:1.15;margin:0 0 22px;letter-spacing:-.01em}
+.bl{bottom:calc(var(--pad) + 34px);left:0;right:0;margin:0 auto;max-width:720px;text-align:center;padding:0 20px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.br{bottom:calc(var(--pad) + 10px);right:calc(var(--pad) + 10px);text-align:right}
+.tagline{font-size:clamp(26px,3.3vw,48px);font-weight:300;line-height:1.15;margin:0 0 22px;letter-spacing:-.01em}
+.tagline strong{display:block;font-size:1.55em;font-weight:700;font-stretch:88%;letter-spacing:-.025em;line-height:1;margin-top:.12em}
 .tagline em{font-style:normal;color:var(--hot);font-weight:500}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btn{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--line);transition:.25s;background:rgba(11,11,10,.6)}
 .btn:hover{border-color:var(--ink)}
 .btn.solid{background:var(--ink);color:#000;border-color:var(--ink)}
 .btn.solid:hover{background:var(--hot);border-color:var(--hot)}
-.steps{display:flex;gap:18px}
-.step{width:110px;color:var(--dim);transition:color .3s}
-.step span{color:inherit;margin-right:6px}
-.step i{display:block;height:1px;background:var(--line);margin-top:10px;position:relative;overflow:hidden}
-.step i::after{content:"";position:absolute;inset:0;background:var(--hot);transform-origin:left;transform:scaleX(var(--p,0))}
-.step.on{color:var(--ink)}
 @media(max-width:720px){
-  .tl{top:74px}.tr{top:74px}.tr>span{display:none}
-  .bl{right:calc(var(--pad) + 10px);bottom:96px;max-width:none}
-  .br{left:calc(var(--pad) + 10px)}.steps{gap:12px}.step{flex:1;width:auto}
+  .tl{top:74px}.tr{top:74px}.hud.tr>span{display:none}
+  .bl{bottom:64px}
+  .tagline strong{font-size:1.28em;font-stretch:80%}
+  .br{display:none}
 }
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap}
@@ -145,8 +143,8 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px}
 <body>
 
 <nav class="mono">
-  <a href="#top" style="color:var(--ink)">alok.desai</a>
-  <span class="live"><i></i>open for work</span>
+  <div class="brand"><a href="#top" style="color:var(--ink)">alok.desai</a>
+  <span class="live"><i></i>open for work</span></div>
   <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </nav>
 
@@ -156,14 +154,10 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px}
   <div class="hud tl mono"><b>[ 01 ] Alok Desai</b><span>design engineer · mumbai</span></div>
   <div class="hud tr mono"><b><span id="clock" style="display:inline;margin:0">--:--</span> IST</b><span>open for remote &amp; freelance</span></div>
   <div class="hud bl">
-    <p class="tagline">I design the interface <em>and</em> ship the frontend.</p>
+    <p class="tagline">From idea to <em>orbit</em>:<br><strong>design, build, ship.</strong></p>
     <div class="btns"><a class="btn solid" href="mailto:alokdesai.in@gmail.com">Start a project →</a><a class="btn" href="#work">See the work</a></div>
   </div>
-  <div class="hud br mono steps" aria-hidden="true">
-    <div class="step"><span>01</span>Design<i></i></div>
-    <div class="step"><span>02</span>Build<i></i></div>
-    <div class="step"><span>03</span>Ship<i></i></div>
-  </div>
+  <div class="hud br mono" aria-hidden="true"><b>19.07°N 72.87°E</b><span>alt: somewhere in orbit</span></div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track disp">
@@ -228,7 +222,7 @@ footer{display:flex;justify-content:space-between;padding:26px var(--pad) 34px}
 </section>
 </main>
 
-<footer class="mono"><span>© 2026 Alok Desai · Mumbai</span><span>designed &amp; built by Alok</span></footer>
+<footer class="mono"><span>© 2026 Alok Desai · Mumbai</span><span>designed &amp; built by Alok · astronaut model by <a href="https://sketchfab.com/3d-models/animated-floating-astronaut-in-space-suit-loop-e2c4b146e58141e4b87917456a9970b1" target="_blank" rel="noopener" style="text-decoration:underline">LasquetiSpice</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY 4.0</a>)</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -271,130 +265,6 @@ tick(); setInterval(tick, 15000);
 const st = document.getElementById("statement");
 st.innerHTML = st.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
 
-// ── hero: one particle field that morphs between three pictures, in a left-to-right wave.
-//    01 design = a website wireframe · 02 build = code · 03 ship = the name.
-const HOT = "#ff4d1a", INK = "#ecebe4";
-const cv = document.getElementById("stage"), cx = cv.getContext("2d");
-const off = document.createElement("canvas"), ox = off.getContext("2d", {willReadFrequently:true});
-let W, H, step, sq, P = [], states = [], cur = 2, mouse = {x:-1e4, y:-1e4};
-
-// sample whatever is drawn on the offscreen canvas into grid points
-function sample(draw){
-  off.width = W; off.height = H; ox.clearRect(0,0,W,H); draw(ox);
-  const d = ox.getImageData(0,0,W,H).data, pts = [];
-  for(let y = step/2|0; y < H; y += step) for(let x = step/2|0; x < W; x += step){
-    const k = (y*W + x)*4; if(d[k+3] > 120) pts.push({x, y, hot: d[k] > 200 && d[k+1] < 140});
-  }
-  return pts;
-}
-function stage(){ // the box the pictures live in, clear of the HUD
-  const m = W < 720;
-  const top = m ? 130 : 120, bottom = (document.querySelector('.bl').offsetHeight || 150) + (m ? 150 : 90);
-  return {x: W*.06, y: top, w: W*.88, h: H - top - bottom};
-}
-function name(c){
-  const s = stage(), m = W < 720, lines = m ? ["ALOK","DESAI"] : ["ALOK DESAI"];
-  c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "middle";
-  try{ c.fontStretch = "extra-condensed"; }catch(e){}
-  let size = 100; c.font = `900 ${size}px Archivo`;
-  const wid = Math.max(...lines.map(l => c.measureText(l).width));
-  size = Math.min(size * s.w / wid, s.h / lines.length / .82);
-  c.font = `900 ${size}px Archivo`;
-  lines.forEach((l,i) => c.fillText(l, W/2, s.y + s.h/2 + (i - (lines.length-1)/2)*size*.86));
-}
-function wire(c){
-  const s = stage(), w = Math.min(s.w, s.h*1.75), h = w/1.75, x = (W-w)/2, y = s.y + (s.h-h)/2, lw = Math.max(2, step*.9);
-  c.strokeStyle = c.fillStyle = INK; c.lineWidth = lw;
-  c.strokeRect(x, y, w, h);
-  c.fillRect(x, y + h*.08, w, lw);                                       // browser bar
-  [0,1,2].forEach(i => { c.beginPath(); c.arc(x + w*.025 + i*w*.025, y + h*.04, lw*1.1, 0, 7); c.fill(); });
-  c.fillRect(x + w*.05, y + h*.15, w*.1, h*.035);                          // logo
-  [0,1,2,3].forEach(i => c.fillRect(x + w*.6 + i*w*.085, y + h*.16, w*.06, h*.02)); // nav
-  c.fillRect(x + w*.05, y + h*.32, w*.42, h*.075);                         // headline
-  c.fillRect(x + w*.05, y + h*.43, w*.32, h*.075);
-  c.fillRect(x + w*.05, y + h*.56, w*.38, h*.02); c.fillRect(x + w*.05, y + h*.6, w*.3, h*.02);
-  c.fillStyle = HOT; c.fillRect(x + w*.05, y + h*.68, w*.13, h*.07); c.fillStyle = INK;  // CTA
-  const ix = x + w*.55, iy = y + h*.3, iw = w*.39, ih = h*.45;              // image placeholder
-  c.strokeRect(ix, iy, iw, ih); c.beginPath(); c.moveTo(ix,iy); c.lineTo(ix+iw,iy+ih); c.moveTo(ix+iw,iy); c.lineTo(ix,iy+ih); c.stroke();
-  [0,1,2].forEach(i => c.strokeRect(x + w*.05 + i*w*.305, y + h*.82, w*.27, h*.12)); // cards
-}
-function code(c){
-  const s = stage(), lines = [[0,[.18,.3]],[1,[.1,.22,.12]],[2,[.26,.16]],[2,[.12,.3]],[3,[.2,.14,.1]],[2,[.16]],[1,[.08]],[1,[.22,.18]],[2,[.3,.12]],[1,[.1]],[0,[.14]]];
-  const lh = s.h / lines.length, bh = Math.max(step*1.4, lh*.42), w = Math.min(s.w, s.h*1.9), x0 = (W-w)/2 + w*.08;
-  lines.forEach(([ind, segs], i) => {
-    const y = s.y + i*lh + (lh-bh)/2;
-    c.fillStyle = INK;
-    c.fillRect(x0 - w*.07, y + bh*.25, w*.025, bh*.5);                    // line number
-    let x = x0 + ind*w*.05;
-    segs.forEach((sw, j) => { c.fillStyle = (i*3+j) % 4 === 1 ? HOT : INK; c.fillRect(x, y, sw*w*.9, bh); x += sw*w*.9 + w*.02; });
-  });
-  c.fillStyle = HOT; c.fillRect(x0 + w*.1, s.y + 5*lh + (lh-bh)/2, step*1.2, bh); // caret
-}
-
-function build(){
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-  step = W < 720 ? 5 : Math.round(Math.max(6, Math.min(9, W/190))); sq = step*.62;
-  states = [sample(wire), sample(code), sample(name)];
-  const N = Math.round(Math.max(...states.map(s => s.length)) * 1.2);
-  while(P.length < N) P.push({x: Math.random()*W, y: Math.random()*H, vx:0, vy:0, tx:0, ty:0, nx:0, ny:0, go:0, hot:0, nhot:0, a:0, na:0});
-  P.length = N;
-  go(cur, true);
-}
-// point every particle at picture i. Particles sorted by x meet points sorted by x, so the morph sweeps.
-function go(i, now){
-  cur = i; const pts = states[i].slice().sort((a,b) => a.x - b.x), t = performance.now();
-  const order = P.map((p,k) => k).sort((a,b) => P[a].x - P[b].x);
-  const spare = order.length - pts.length;
-  order.forEach((k, j) => {
-    const p = P[k];
-    // spare particles become slow ambient dust, spread evenly through the order
-    const isDust = spare > 0 && j % Math.ceil(order.length/spare) === 0 && (j/Math.ceil(order.length/spare)) < spare;
-    const q = isDust ? null : pts[Math.min(pts.length-1, Math.round(j * pts.length / order.length))];
-    p.nx = q ? q.x : Math.random()*W; p.ny = q ? q.y : Math.random()*H;
-    p.nhot = q ? q.hot : Math.random() < .15; p.na = q ? 1 : .18; p.dust = !q;
-    p.go = now || soft ? 0 : t + (p.nx / W)*700 + Math.random()*160;
-    if(now || soft){ p.tx = p.nx; p.ty = p.ny; p.hot = p.nhot; p.a = p.na; if(soft){ p.x = p.tx; p.y = p.ty; } }
-  });
-}
-
-const steps = [...document.querySelectorAll(".step")], HOLD = [3200, 3200, 5200];
-let since = performance.now(), running = true, intro = !soft;
-function frame(now){
-  requestAnimationFrame(frame);
-  if(!running) return;
-  if(!soft){
-    const prog = (now - since) / HOLD[cur];
-    steps.forEach((s, i) => { s.classList.toggle("on", i === cur); s.style.setProperty("--p", i === cur ? Math.min(1, prog) : i < cur ? 1 : 0); });
-    if(prog >= 1){ since = now; go((cur + 1) % 3); }
-  }
-  cx.clearRect(0,0,W,H);
-  const t = now/1000;
-  for(const p of P){
-    if(p.go && now >= p.go){ p.tx = p.nx; p.ty = p.ny; p.hot = p.nhot; p.a = p.na; p.go = 0; p.vx += (Math.random()-.5)*6; p.vy += (Math.random()-.5)*6; }
-    if(!soft){
-      let tx = p.tx, ty = p.ty;
-      if(p.dust){ tx += Math.sin(t*.3 + p.ty*.01)*40; ty += Math.cos(t*.25 + p.tx*.01)*30; }
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
-      if(d2 < 10000){ const d = Math.sqrt(d2) || 1, f = (100 - d)/100 * 2.6; p.vx += dx/d*f; p.vy += dy/d*f; }
-      p.vx += (tx - p.x) * (p.dust ? .01 : .075); p.vy += (ty - p.y) * (p.dust ? .01 : .075);
-      p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
-    }
-  }
-  // two passes so fillStyle changes twice per frame, not per particle
-  for(const hot of [0,1]){
-    cx.fillStyle = hot ? HOT : INK;
-    for(const p of P){ if(!!p.hot !== !!hot) continue;
-      cx.globalAlpha = p.a; const s = p.dust ? sq*.5 : sq; cx.fillRect(p.x - s/2, p.y - s/2, s, s); }
-  }
-}
-const ready = document.fonts ? document.fonts.load("900 100px Archivo") : Promise.resolve();
-ready.then(() => { build(); requestAnimationFrame(frame); });
-addEventListener("resize", () => { clearTimeout(build.t); build.t = setTimeout(build, 200); });
-const hero = document.querySelector(".hero");
-hero.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
-hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -1e4; });
-new IntersectionObserver(([e]) => running = e.isIntersecting).observe(hero);
 
 // ── GSAP
 if(window.gsap && !soft){
@@ -414,6 +284,316 @@ if(window.gsap && !soft){
 } else {
   st.querySelectorAll(".w").forEach(w=>w.style.color="var(--ink)");
 }
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// ── hero: a real-time 3D scene. A small astronaut drifts above Earth's horizon, coding on a laptop whose
+//    screen lights his visor orange. Earth uses NASA Blue Marble textures; nebula and stars are procedural; the astronaut is a GLB model.
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const soft = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.getElementById("stage"), hero = document.querySelector(".hero");
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: "high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#02040a");
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 1000);
+camera.position.set(0, 0, 14);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+const SUN = new THREE.Vector3(-.55, .6, .6).normalize();    // daylight from the upper left, in front: a sunlit earth, as seen from orbit
+
+// shared GLSL noise
+const NOISE = `
+float h(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
+  return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x), mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x), mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a = .5, s = 0.; for(int i = 0; i < 6; i++){ s += a*n3(p); p *= 2.03; a *= .5; } return s; }`;
+
+// ── sky: a Milky Way band — warm dusty core, blue star clouds, dark rifts, a haze of unresolved stars
+const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 64, 48), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  vertexShader: `varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: NOISE + `
+  varying vec3 d;
+  void main(){
+    vec3 n = normalize(vec3(.88,.46,.08));                                   // band runs steeply from upper left to lower right
+    float warp = (fbm(d*4. + 7.) - .5)*.09;
+    float b = dot(d, n) + .06 + warp;                                         // distance across the band
+    float along = dot(d, normalize(vec3(-.3,1.,0.)));                        // up/down the band: warm low, blue high
+    float glow = exp(-b*b/.012), wide = exp(-b*b/.05);
+    float clouds = fbm(d*14. + 3.), fine = fbm(d*38.);
+    float dust = smoothstep(.48,.72, fbm(d*9. - 5.)*.7 + fbm(d*26.)*.3)*exp(-b*b/.006);   // dark rifts down the middle
+    vec3 warm = vec3(.55,.2,.08), pink = vec3(.34,.1,.2), blue = vec3(.05,.12,.34);
+    float lowness = smoothstep(.45,-.25, along);
+    vec3 core = mix(mix(blue, pink, smoothstep(.15,-.15, along)), warm, lowness);
+    vec3 col = vec3(.004,.008,.024) + vec3(.006,.014,.04)*wide;               // deep navy, a touch brighter near the band
+    col += core*glow*(.35 + .9*clouds*clouds)*(.7 + .5*fine)*(1. - dust*.85);
+    float grain = pow(n3(d*700.), 22.)*glow*1.5 + pow(n3(d*1300. + 9.), 30.)*(.3 + glow);   // unresolved stars, dense in the band
+    col += grain*mix(vec3(.6,.8,1.), vec3(1.,.75,.55), lowness);
+    col += vec3(.25,.07,.02)*smoothstep(-.1,-.45, d.y)*smoothstep(.2,.9, d.x)*.3;             // faint warm glow low on the right
+    gl_FragColor = vec4(col, 1.);
+  }`
+}));
+const SKY_AXIS = new THREE.Vector3(.6, 1, .25).normalize(), skyG = new THREE.Group(); scene.add(skyG); skyG.add(sky);
+
+// ── stars: three layers of point sprites, twinkling
+function starLayer(n, size, bright){
+  const g = new THREE.BufferGeometry(), p = new Float32Array(n*3), ph = new Float32Array(n), tint = new Float32Array(n);
+  for(let i = 0; i < n; i++){
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(300);
+    if(v.z > 120) v.z *= -1;                                   // keep them mostly in front of the camera
+    p.set([v.x, v.y, v.z], i*3); ph[i] = Math.random()*6.3; tint[i] = Math.random();
+  }
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("ph", new THREE.BufferAttribute(ph, 1)); g.setAttribute("tint", new THREE.BufferAttribute(tint, 1));
+  return new THREE.Points(g, new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: {t: {value: 0}, size: {value: size*renderer.getPixelRatio()}, bright: {value: bright}},
+    vertexShader: `attribute float ph; attribute float tint; uniform float t, size; varying float a; varying vec3 c;
+      void main(){ float w = .5 + .25*sin(t*(1.1+ph*.5) + ph*7.) + .25*sin(t*(2.7+ph*.9) + ph*3.); a = .25 + .9*w*w; c = tint < .45 ? vec3(.62,.78,1.) : tint > .86 ? vec3(1.,.72,.48) : vec3(1.,.96,.92);
+        gl_PointSize = size*(.6 + .4*fract(ph*13.)); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform float bright; varying float a; varying vec3 c;
+      void main(){ float r = length(gl_PointCoord - .5); if(r > .5) discard; gl_FragColor = vec4(c, a*bright*smoothstep(.5,0.,r)); }`
+  }));
+}
+const stars = [starLayer(9000, 1.5, .6), starLayer(1600, 2.4, .9), starLayer(160, 4., 1.)];
+stars.forEach(s => skyG.add(s));
+
+// ── shooting stars: a few streaks on a far plane, each fired at a random moment, angle and length
+const meteorMat = () => new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {k: {value: 0}},
+  vertexShader: `varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform float k; varying vec2 vU; void main(){ float head = pow(vU.x, 3.), core = 1. - abs(vU.y - .5)*2.;
+    gl_FragColor = vec4(vec3(.85,.92,1.), head*core*core*sin(k*3.1416)); }`});
+const meteors = Array.from({length: 3}, () => {
+  const g = new THREE.PlaneGeometry(1, 1); g.translate(-.5, 0, 0);             // origin at the bright head
+  const m = new THREE.Mesh(g, meteorMat()); m.visible = false; scene.add(m);
+  return {m, t0: 2 + Math.random()*6, dur: 1};
+});
+function meteorTick(t){
+  for(const o of meteors){
+    const k = (t - o.t0)/o.dur;
+    if(k > 1 || (k < 0 && o.m.visible)){ o.m.visible = false; o.t0 = t + 2.5 + Math.random()*7; continue; }
+    if(k < 0) continue;
+    if(!o.m.visible){                                                            // launch
+      o.m.visible = true; o.dur = .7 + Math.random()*.7;
+      o.a = -.35 - Math.random()*.5 + (Math.random() < .5 ? 0 : Math.PI + .7);   // mostly falling diagonally, either direction
+      o.p = new THREE.Vector3((Math.random()-.5)*160, 20 + Math.random()*60, -140); o.len = 14 + Math.random()*16;
+      o.m.rotation.z = o.a; o.m.scale.set(o.len, .35, 1);
+    }
+    o.m.position.copy(o.p).add(new THREE.Vector3(Math.cos(o.a), Math.sin(o.a), 0).multiplyScalar(k*o.len*2.2));
+    o.m.material.uniforms.k.value = k;
+  }
+}
+
+// ── earth: NASA Blue Marble day map, ocean specular mask and a drifting cloud layer (served by the three.js repo on jsDelivr)
+const ER = 16;
+const TX = "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/", texL = new THREE.TextureLoader();
+const tex = (f, srgb) => { const x = texL.load(TX + f); if(srgb) x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; };
+const earth = new THREE.Mesh(new THREE.SphereGeometry(ER, 192, 128), new THREE.ShaderMaterial({
+  uniforms: {sun: {value: SUN}, t: {value: 0}, day: {value: tex("earth_atmos_2048.jpg", 1)}, spec: {value: tex("earth_specular_2048.jpg")},
+             clouds: {value: tex("earth_clouds_1024.png", 1)}, night: {value: tex("earth_lights_2048.png", 1)}},
+  vertexShader: `varying vec3 vN, vW, vP; varying vec2 vUv; void main(){ vUv = uv; vP = position; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz;
+    gl_Position = projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: NOISE + `
+  uniform vec3 sun; uniform float t; uniform sampler2D day, spec, clouds, night; varying vec3 vN, vW, vP; varying vec2 vUv;
+  void main(){
+    vec3 N = normalize(vN), V = normalize(cameraPosition - vW);
+    float diff = dot(N, sun), lit = smoothstep(-.08, .45, diff);
+    vec3 p = normalize(vP);
+    vec3 albedo = texture2D(day, vUv).rgb*(.82 + .36*fbm(p*90.));                                            // fine terrain grain at close range
+    vec4 cs = texture2D(clouds, vUv + vec2(t*.0008, 0.));
+    float cl = smoothstep(.15, .9, cs.a*(.7 + .6*fbm(p*60. + t*.01)));                                        // clouds live in alpha; break up soft edges
+    float sea = texture2D(spec, vUv).r;
+    vec3 col = mix(albedo*1.15, vec3(.95), cl*.85)*(lit*.95 + .015);
+    vec3 H = normalize(sun + V); col += vec3(1.,.95,.85)*pow(max(dot(N,H),0.), 90.)*sea*(1.-cl)*lit*.9;     // sun glint on the oceans
+    col += texture2D(night, vUv).rgb*vec3(1.,.6,.3)*(1. - smoothstep(-.2,.05, diff))*(1.-cl)*1.4;          // city lights on the night side
+    float fres = pow(1. - max(dot(N,V),0.), 2.5);
+    col = mix(col, vec3(.3,.56,1.)*(.1 + lit*.6), clamp(pow(fres, 3.), 0., .4));                                  // atmospheric haze thickening to the limb
+    gl_FragColor = vec4(col, 1.);
+  }`
+}));
+const atmo = new THREE.Mesh(new THREE.SphereGeometry(ER*1.12, 160, 96), new THREE.ShaderMaterial({
+  side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: {sun: {value: SUN}},
+  vertexShader: `varying vec3 vVN, vN; void main(){ vVN = normalize(normalMatrix*normal); vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform vec3 sun; varying vec3 vVN, vN;
+    void main(){ float x = clamp(-dot(vVN, vec3(0,0,1.))/.46, 0., 1.); float i = pow(x, 4.5);   // smootherstep: zero at the shell's rim, rising to the limb
+      float lit = .45 + 1.1*smoothstep(-.6,.5, dot(vN, sun));
+      gl_FragColor = vec4(vec3(.25,.5,1.)*i*lit*.16, 1.); }`
+}));
+const earthG = new THREE.Group(); earthG.add(earth, atmo); scene.add(earthG);
+earthG.rotation.z = Math.PI/2 - .35; earth.rotation.y = 4.75;   // poles sideways and tipped ~20° so we look down on India; rotation rolls the ground toward the horizon
+
+// ── astronaut: "Animated Floating Astronaut in Space Suit Loop" by LasquetiSpice (CC BY 4.0), optimised to ~3 MB.
+//    We play its own "floating" loop and move the whole group along a slow drift.
+const dark = new THREE.MeshStandardMaterial({color: "#2a2d33", roughness: .45, metalness: .4, envMap, envMapIntensity: .6});
+const astro = new THREE.Group();
+const add = (geo, mat, x, y, z, parent = astro) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+let mixer = null, rig = null;
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("assets/astronaut.glb", g => {
+  const m = g.scene, box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const k = 1.7 / size.y; m.scale.setScalar(k); m.position.copy(c).multiplyScalar(-k);    // 1.7 units tall, centred on the group
+  m.traverse(o => { if(o.isMesh){ o.frustumCulled = false; o.material.envMap = envMap; o.material.envMapIntensity = .55; } });
+  astro.add(m);
+  const clip = g.animations.find(a => a.name === "floating") || g.animations[0];
+  if(clip){ mixer = new THREE.AnimationMixer(m); mixer.clipAction(clip).play(); if(soft) mixer.update(1.5); }
+  const bone = n => m.getObjectByName(n.replace(/[\[\].:\/]/g, ""));
+  rig = {legs: [[bone("L_Thigh.82"), bone("L_Knee.83")], [bone("R_Thigh.88"), bone("R_Knee.89")]], spine: bone("Spine_2.7"), head: bone("head.42"), neck: bone("neck.41"), L: [bone("L_Arm.10"), bone("L_Elbow.11"), bone("L_Wrist.12")], R: [bone("R_Arm.44"), bone("R_Elbow.45"), bone("R_Wrist.46")]};
+  if(!rig.spine || !rig.head || !rig.neck || [...rig.L, ...rig.R, ...rig.legs.flat()].includes(undefined)) rig = null;
+  else { rig.rest = [rig.neck, rig.head].map(b => [b, b.quaternion.clone()]);   // bind pose, before the clip moves them
+    rig.base = [rig.spine, rig.neck, rig.head, ...rig.legs.flat()].map(b => [b, b.quaternion.clone()]); }
+});
+// laptop floating beside him: screen faces +z, keyboard deck tilts toward the viewer; turned to the camera each frame
+const lap = new THREE.Group(); lap.position.set(.62, -.05, .4); lap.scale.setScalar(.62); astro.add(lap);
+
+// ── arms: two-bone IK, run after the floating animation each frame, so his hands sit on the keyboard
+const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _p = new THREE.Quaternion();
+const wp = o => o.getWorldPosition(new THREE.Vector3());
+function turn(bone, from, to){                 // rotate bone (in world space) so pivot→from points along pivot→to
+  const o = wp(bone), a = from.clone().sub(o).normalize(), b = to.clone().sub(o).normalize();
+  _q.setFromUnitVectors(a, b).multiply(bone.getWorldQuaternion(_p));
+  bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(_q));
+  bone.updateMatrixWorld(true);
+}
+function bend(bone, axis, angle){              // extra rotation about a world axis, added to whatever the animation did
+  _q.setFromAxisAngle(axis, angle).multiply(bone.getWorldQuaternion(_p));
+  bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(_q));
+  bone.updateMatrixWorld(true);
+}
+function reach([arm, elbow, wrist], target, pole){
+  const S = wp(arm), E = wp(elbow), W = wp(wrist), a = E.distanceTo(S), b = W.distanceTo(E);
+  const toT = target.clone().sub(S), d = Math.min(toT.length(), (a + b)*.999), dir = toT.normalize();
+  const x = (a*a - b*b + d*d)/(2*d), h = Math.sqrt(Math.max(0, a*a - x*x));
+  const bend = pole.clone().sub(S); bend.sub(dir.clone().multiplyScalar(bend.dot(dir))).normalize();
+  turn(arm, E, S.clone().add(dir.clone().multiplyScalar(x)).add(bend.multiplyScalar(h)));
+  turn(elbow, wp(wrist), S.clone().add(dir.multiplyScalar(d)));
+}
+function workPose(t){
+  if(!rig) return;
+  // head: lock neck + head to the bind pose (the clip swings them around), then a small nod toward the screen
+  for(const [b, q] of rig.rest){ b.quaternion.copy(q); }
+  astro.updateMatrixWorld(true);
+  const side = new THREE.Vector3(1,0,0).applyQuaternion(astro.quaternion);
+  // body frame from the skeleton itself: out = his left, up = spine→neck, fwd = where his chest faces
+  const out0 = wp(rig.L[0]).sub(wp(rig.R[0])).normalize();
+  bend(rig.spine, out0, .28 + Math.sin(t*.5)*.03);          // lean in toward the screen
+  const sL = wp(rig.L[0]), sR = wp(rig.R[0]), out = sL.clone().sub(sR).normalize();
+  const up = wp(rig.neck).sub(wp(rig.spine)).normalize(), fwd = out.clone().cross(up).normalize(); up.crossVectors(fwd, out);
+  bend(rig.head, out, -.38 + Math.sin(t*.6)*.04);             // look down into the screen
+  // typing pose: upper arm hangs, elbow at ~90°, forearm level and forward, hands drawn in toward the middle
+  const pose = ([arm, elbow, wrist], S, inward, ph) => {
+    const a = wp(elbow).distanceTo(wp(arm)), b = wp(wrist).distanceTo(wp(elbow));
+    const W = S.clone().addScaledVector(up, -a*.62 + Math.max(0, Math.sin(t*11 + ph))*b*.06).addScaledVector(fwd, a*.55 + b*.85).addScaledVector(inward, a*.3);
+    reach([arm, elbow, wrist], W, S.clone().addScaledVector(up, -a).addScaledVector(fwd, -a*.2).addScaledVector(inward, -a*.5));
+    const tip = wrist.children.find(c => c.isBone && /middle/i.test(c.name)) || wrist.children.find(c => c.isBone);
+    if(tip) turn(wrist, wp(tip), wp(wrist).addScaledVector(fwd, b*.4).addScaledVector(up, -b*.06));   // hand flat, pointing ahead
+    wrist.traverse(j => { const c = j !== wrist && j.isBone && j.children.find(k => k.isBone);
+      if(c){ const p = wp(c); turn(j, p, p.clone().addScaledVector(up, -p.distanceTo(wp(j))*.5)); } });   // ~25° curl per knuckle
+    return wp(wrist);
+  };
+  const wL = pose(rig.L, sL, out.clone().negate(), 0), wR = pose(rig.R, sR, out, 1.9);
+  // laptop: level under his hands, squared to his torso, keyboard edge toward him (+z = toward him, +y = up)
+  const ws = lap.scale.x*astro.scale.x;
+  const at = wL.clone().add(wR).multiplyScalar(.5).addScaledVector(fwd, .2*ws);
+  const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(out.clone().negate(), up, fwd.clone().negate()));
+  lap.quaternion.copy(astro.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
+  lap.position.copy(astro.worldToLocal(at));
+  lap.updateMatrixWorld(true);
+  // drop the keyboard to just under the fingertips so nothing clips
+  let low = 1e9, near = 1e9;
+  for(const w of [rig.L[2], rig.R[2]]) w.traverse(j => { if(j.isBone){ const p = lap.worldToLocal(wp(j)); low = Math.min(low, p.y); near = Math.min(near, p.z); } });
+  if(low < 1e9){ lap.translateY((low - .085)*lap.scale.y); lap.translateZ(Math.min(0, near - .1)*lap.scale.z); lap.updateMatrixWorld(true); }   // clear of keys (y) and of the screen (z ≈ 0)
+  // legs: a slow, out-of-step bend at hip and knee on top of the float
+  rig.legs.forEach(([hip, knee], i) => {
+    const b = .25 + .2*Math.sin(t*.7 + i*2.1) + .08*Math.sin(t*1.9 + i);
+    bend(hip, side, -b*.7); bend(knee, side, b*1.3);
+  });
+}
+const lid = new THREE.Group(); lid.rotation.x = -.25; lap.add(lid);   // screen leans back a little
+add(new THREE.BoxGeometry(.56, .38, .012), dark, 0, .19, -.008, lid);                          // lid / bezel
+add(new THREE.BoxGeometry(.56, .36, .022), dark, 0, -.005, .18, lap).rotation.x = -Math.PI/2;  // keyboard deck
+// the screen: a canvas we type code into
+const sc = document.createElement("canvas"); sc.width = 256; sc.height = 176; const sx = sc.getContext("2d");
+const screenTex = new THREE.CanvasTexture(sc); screenTex.colorSpace = THREE.SRGBColorSpace;
+const screen = add(new THREE.PlaneGeometry(.53, .35), new THREE.MeshBasicMaterial({map: screenTex, toneMapped: false}), 0, .19, .0, lid);
+const glow = new THREE.PointLight("#ff6a2a", .25, 1.2, 2); glow.position.set(0, .2, .25); lid.add(glow);   // warm spill onto his suit
+const code = {lines: [], line: "", col: 0, target: 10};
+function typeTick(){
+  if(code.col >= code.target){ code.lines.push(code.line); if(code.lines.length > 8) code.lines.shift();
+    const ind = Math.floor(Math.random()*3); code.line = " ".repeat(ind*2); code.col = 0; code.target = 4 + Math.floor(Math.random()*16); }
+  else { code.line += "abcdefghijklmnopqrstuvwxyz{}()=;<>/".charAt(Math.floor(Math.random()*35)); code.col++; }
+  sx.fillStyle = "#120806"; sx.fillRect(0,0,256,176);
+  sx.font = "15px JetBrains Mono, monospace";
+  [...code.lines, code.line + (Math.floor(performance.now()/400)%2 ? "▍" : "")].forEach((l, i) => { sx.fillStyle = i%3 === 1 ? "#ffd2b8" : "#ff5a22"; sx.fillText(l, 12, 22 + i*19); });
+  screenTex.needsUpdate = true;
+}
+scene.add(astro);
+
+// ── lights: hard sunlight, blue earthshine from below, faint fill
+const sunLight = new THREE.DirectionalLight("#fff1dc", 1.9); sunLight.position.copy(SUN).multiplyScalar(30); scene.add(sunLight);
+const earthshine = new THREE.DirectionalLight("#4d7dff", .7); earthshine.position.set(0, -30, 6); scene.add(earthshine);
+scene.add(new THREE.AmbientLight("#2a3550", .5));
+const key = new THREE.DirectionalLight("#c9d6ff", .35); key.position.set(4, 2, 10); scene.add(key);   // faint front fill so he isn't a pure silhouette
+
+// ── post: bloom for the atmosphere, stars and the laptop
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .5, .45, .92); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// layout: earth fills the bottom fifth, sun pinned to the top-left corner, astronaut drifts above the horizon
+let mobile = false, base = new THREE.Vector3();
+function layout(){
+  const w = canvas.clientWidth, h = canvas.clientHeight; mobile = w < 720;
+  renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
+  camera.aspect = w/h; camera.fov = mobile ? 58 : 42; camera.updateProjectionMatrix();
+  const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*14, halfW = halfH*camera.aspect;
+  earthG.position.set(halfW*.15, -halfH*.62 - ER, 0);                  // horizon ~78% down the hero
+  base.set(mobile ? 0 : halfW*.12, mobile ? halfH*.22 : halfH*.3, 0);
+  astro.scale.setScalar(mobile ? .72 : .95);
+}
+layout();
+addEventListener("resize", layout);
+
+let mx = 0, my = 0, running = true, last = 0;
+hero.addEventListener("pointermove", e => { const b = canvas.getBoundingClientRect(); mx = (e.clientX - b.left)/b.width - .5; my = (e.clientY - b.top)/b.height - .5; });
+new IntersectionObserver(([e]) => running = e.isIntersecting).observe(hero);
+
+function render(now){
+  const t = now/1000;
+  if(!soft){
+    // the drift: a long, slow wander with a lazy tumble
+    // drift: overlapping slow sines on every axis read as random, never repeating noticeably
+    const nz = (f1, f2, f3, p) => Math.sin(t*f1 + p) + .6*Math.sin(t*f2 + p*1.7) + .35*Math.sin(t*f3 + p*2.3);
+    astro.position.set(base.x + nz(.07,.17,.31,0)*.9, base.y + nz(.09,.21,.37,1)*.32, nz(.05,.13,.29,2)*.7);
+    { const k = Math.min(1, t/12), e = k*k*(3 - 2*k); astro.position.multiplyScalar(e); }   // starts dead centre, eases out into its drift over ~12s
+    astro.rotation.set(nz(.06,.15,.27,3)*.28 - .1, -.9 + t*.045 + nz(.04,.11,.23,4)*.5, nz(.05,.12,.33,5)*.32);   // tumble + slow revolve
+    if(rig) for(const [b, q] of rig.base) b.quaternion.copy(q);   // un-animated bones keep last frame's edits; reset so bends don't pile up
+    if(mixer) mixer.update(Math.min(.05, t - (render.t || t))); render.t = t;
+    workPose(t);
+    earth.rotation.y = 4.75 + t*.004;   // starts over India, drifts slowly
+    earth.material.uniforms.t.value = t;
+    stars.forEach(s => s.material.uniforms.t.value = t);
+    meteorTick(t);
+    skyG.quaternion.setFromAxisAngle(SKY_AXIS, t*.006);   // the whole sky turns slowly on a diagonal
+    camera.position.x += (mx*.6 - camera.position.x)*.03; camera.position.y += (-my*.35 - camera.position.y)*.03;
+    camera.lookAt(0, 0, 0);
+    if(now - last > 75){ last = now; typeTick(); }
+  } else if(!last){ for(let i = 0; i < 90; i++) typeTick(); last = 1; astro.position.copy(base); astro.rotation.set(-.1, -.9, 0); }
+  composer.render();
+}
+renderer.setAnimationLoop(now => { if(running) render(now); });
 </script>
 </body>
 </html>
